@@ -25,7 +25,7 @@ function DifficultyCard({ d, visible, index }) {
 
       <div className="bc-stats">
         <div className="bc-stat-row">
-          <span className="bc-stat-key">Alerts</span>
+          <span className="bc-stat-key">Alerts:</span>
           <span className="bc-stat-val" style={{ color: d.color }}>{d.nodes}</span>
         </div>
         <div className="bc-stat-row">
