@@ -1,0 +1,190 @@
+.graveyard {
+  background: var(--black);
+  color: var(--white);
+}
+.graveyard .section-label { color: var(--yellow); opacity: 0.7; }
+.graveyard .section-title { color: var(--white); }
+.graveyard .section-desc  { color: #ccc; }
+
+.graveyard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.graveyard__tombstone-big {
+  font-size: clamp(4rem, 10vw, 8rem);
+  line-height: 1;
+  animation: floatUp 3s ease-in-out infinite;
+}
+
+.graveyard__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+
+.graveyard__footer {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* ---- Grave Card ---- */
+.grave-card {
+  perspective: 800px;
+  cursor: pointer;
+  height: 260px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.4s ease forwards;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.grave-card__inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.grave-card.flipped .grave-card__inner {
+  transform: rotateY(180deg);
+}
+
+.grave-card__front,
+.grave-card__back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 3px solid var(--white);
+  box-shadow: 5px 5px 0 var(--accent, #555);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grave-card__front {
+  background: #1a1a1a;
+  text-align: center;
+  justify-content: center;
+  gap: 0.3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.grave-card__skull {
+  font-size: 0.9rem;
+  opacity: 0.3;
+  position: absolute;
+  top: 8px; left: 10px;
+}
+.grave-card__icon { font-size: 2rem; }
+.grave-card__title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  line-height: 1.3;
+  color: var(--white);
+  margin-top: 0.3rem;
+}
+.grave-card__rip {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--accent, #aaa);
+  margin-top: 0.4rem;
+  letter-spacing: 0.2em;
+}
+.grave-card__hint {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  opacity: 0.4;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.6rem;
+}
+/* big red X strikethrough */
+.grave-card__strike {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 48%,
+    var(--accent, var(--red)) 48%,
+    var(--accent, var(--red)) 52%,
+    transparent 52%
+  );
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* Back */
+.grave-card__back {
+  background: var(--accent, #222);
+  transform: rotateY(180deg);
+  justify-content: flex-start;
+  gap: 0.7rem;
+  align-items: flex-start;
+  color: var(--white);
+}
+.grave-card__back-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.7;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  padding-bottom: 0.4rem;
+  width: 100%;
+}
+.grave-card__reason {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  flex: 1;
+}
+.grave-card__code-block {
+  width: 100%;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 0.5rem;
+}
+.grave-card__code-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.grave-card__code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  word-break: break-all;
+  color: var(--yellow);
+  display: block;
+}
+.grave-card__flip-back {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.4);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  align-self: flex-start;
+}
+.grave-card__flip-back:hover { background: rgba(255,255,255,0.25); }
+
+@media (max-width: 600px) {
+  .grave-card { height: 240px; }
+}

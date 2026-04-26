@@ -1,0 +1,194 @@
+.bc-section { background: var(--yellow); }
+.bc-section .section-label { opacity: 0.6; }
+
+.bc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.bc-big-number {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.bc-big-3 {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 15vw, 10rem);
+  line-height: 0.9;
+  border: var(--border-thick);
+  box-shadow: var(--shadow-lg);
+  background: var(--black);
+  color: var(--yellow);
+  width: clamp(100px, 20vw, 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bc-big-label {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
+.bc-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.bc-card {
+  border: var(--border);
+  box-shadow: var(--shadow-md);
+  background: var(--white);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.bc-card:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-lg); }
+
+.bc-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bc-card__level {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  padding: 0.1rem 0.6rem;
+  border: var(--border-thin);
+  color: var(--black);
+  letter-spacing: 0.06em;
+}
+.bc-card__nodes {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.bc-stats { display: flex; flex-direction: column; gap: 0.3rem; }
+.bc-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.2rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.bc-stat-key { opacity: 0.55; }
+.bc-stat-val { font-weight: 700; }
+.budget-locked { color: var(--black); }
+
+.bc-coverage-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+.bc-bar-wrap {
+  display: flex;
+  height: 18px;
+  border: 2px solid var(--black);
+  overflow: hidden;
+}
+.bc-bar-fill, .bc-bar-impossible {
+  height: 100%;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.bc-bar-impossible { background: repeating-linear-gradient(45deg, #ddd 0, #ddd 3px, #f5f5f5 3px, #f5f5f5 9px); }
+
+.bc-bar-legend {
+  display: flex;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.bc-bar-legend span { display: flex; align-items: center; gap: 0.3rem; }
+.bc-dot { width: 10px; height: 10px; border: 1.5px solid var(--black); display: inline-block; }
+.bc-dot.impossible { background: #ddd; }
+
+.bc-node-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.bc-node-pip {
+  width: 20px; height: 20px;
+  border: 2px solid var(--black);
+}
+.bc-node-pip.blind {
+  background: repeating-linear-gradient(45deg, #eee 0, #eee 2px, #fff 2px, #fff 6px);
+}
+
+.bc-verdict {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 0.6rem;
+  border-left: 4px solid;
+  background: #fafafa;
+}
+
+/* Formula row */
+.bc-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border: var(--border);
+  box-shadow: var(--shadow);
+  background: var(--white);
+  padding: 1rem 1.2rem;
+}
+.bc-formula-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.bc-formula-item.highlight {
+  background: var(--black);
+  color: var(--yellow);
+  padding: 0.4rem 0.8rem;
+}
+.bc-formula-item.highlight code { color: var(--yellow); }
+.bc-formula-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+}
+.bc-formula-item code {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.bc-formula-arrow {
+  font-size: 1.2rem;
+  font-weight: 700;
+  opacity: 0.5;
+}
+
+@media (max-width: 860px) {
+  .bc-cards-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .bc-formula { flex-direction: column; align-items: flex-start; }
+}

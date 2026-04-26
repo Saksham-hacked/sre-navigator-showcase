@@ -1,0 +1,121 @@
+.tj-chart-wrap {
+  margin: 2rem 0;
+  padding: 1.2rem;
+  overflow: hidden;
+}
+
+.tj-chart-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tj-svg {
+  width: 100%;
+  display: block;
+  border: var(--border-thin);
+  background: #fafafa;
+}
+
+/* Phase cards */
+.tj-phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .tj-phases { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 500px) {
+  .tj-phases { grid-template-columns: 1fr; }
+}
+
+.tj-phase-card {
+  border: var(--border-thin);
+  border-left: 5px solid var(--ph-color);
+  box-shadow: 3px 3px 0 var(--black);
+  background: var(--white);
+  padding: 0.85rem 0.9rem;
+  transition: transform 0.12s, box-shadow 0.12s;
+  cursor: default;
+}
+
+.tj-phase-card.active {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-md);
+  background: #fefefe;
+}
+
+.tj-phase-card.past {
+  opacity: 0.7;
+}
+
+.tj-phase-step-range {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #888;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.tj-phase-name {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.tj-phase-desc {
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.tj-phase-code {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  background: #0F0F0F;
+  color: #a8ff78;
+  padding: 0.5rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+}
+
+/* Table */
+.tj-table {
+  background: var(--white);
+}
+
+.tj-table-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr;
+  border: var(--border-thin);
+}
+
+.tj-table-header {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.5rem 0.75rem;
+  background: var(--black);
+  color: var(--white);
+  border-right: 2px solid #333;
+}
+.tj-table-header:last-child { border-right: none; }
+
+.tj-table-cell {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.78rem;
+  border-top: var(--border-thin);
+  border-right: var(--border-thin);
+}
+.tj-table-cell:nth-child(3n) { border-right: none; }
+.tj-table-cell.mono { font-family: var(--font-mono); }
